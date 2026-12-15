@@ -457,3 +457,10 @@ but most of your time will probably be spent in the
 `autograder.cli.grading` lets you grade assignments locally (without using an autograding server).
 Because the autograding server runs this package inside a Docker container to do grading,
 it can be much faster and more convenient to build assignments fully locally before using an autograding server.
+
+If you have Docker installed, the `autograder.cli.docker` package has convenience commands that use the autograding server's Docker image.
+You can build a course (from its `course.json`) and grade a submission for one of its assignments without running a server:
+```sh
+python3 -m autograder.cli.docker.build-course --course course.json
+python3 -m autograder.cli.docker.grade-assignment --course course.json --assignment my-assignment --submission my-submission
+```
