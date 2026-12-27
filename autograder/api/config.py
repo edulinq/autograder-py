@@ -411,6 +411,40 @@ PARAM_EMAIL_HTML = APIParam(
     cli_default_value = False,
 )
 
+PARAM_EMAIL_SERVER_BCC = APIParam(
+    'bcc',
+    'A CSV list of email addresses. Accepts server user references.',
+    api_required = False,
+    value_type = list,
+    cli_action = 'extend',
+    cli_type = _csv_to_list,
+    cli_show_default = False,
+)
+
+PARAM_EMAIL_SERVER_CC = APIParam(
+    'cc',
+    'A CSV list of email addresses. Accepts server user references.',
+    api_required = False,
+    value_type = list,
+    cli_action = 'extend',
+    cli_type = _csv_to_list,
+    cli_show_default = False,
+)
+
+PARAM_EMAIL_SERVER_TO = APIParam(
+    'to',
+    ('A CSV list of email addresses.'
+    + ' Accepts server user references.'
+    + ' Server user references include: an email address, "*" for all users in the server,'
+    + ' a server role (e.g., user, creator), "<course id>::<course role>",'
+    + ' and any of these preceded by a minus sign to exclude them.'),
+    api_required = False,
+    value_type = list,
+    cli_action = 'extend',
+    cli_type = _csv_to_list,
+    cli_show_default = False,
+)
+
 PARAM_EMAIL_SUBJECT = APIParam(
     'subject',
     'The email subject.',
