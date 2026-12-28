@@ -18,9 +18,9 @@ API_PARAMS: typing.List[autograder.api.config.APIParam] = [
     autograder.api.config.PARAM_COURSE,
     autograder.api.config.PARAM_DRY_RUN,
 
-    autograder.api.config.PARAM_EMAIL_COURSE_TO,
-    autograder.api.config.PARAM_EMAIL_COURSE_CC,
-    autograder.api.config.PARAM_EMAIL_COURSE_BCC,
+    autograder.api.config.PARAM_EMAIL_TO,
+    autograder.api.config.PARAM_EMAIL_CC,
+    autograder.api.config.PARAM_EMAIL_BCC,
     autograder.api.config.PARAM_EMAIL_SUBJECT,
     autograder.api.config.PARAM_EMAIL_BODY,
     autograder.api.config.PARAM_EMAIL_HTML,
