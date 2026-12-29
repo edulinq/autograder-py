@@ -358,7 +358,7 @@ PARAM_DRY_RUN = APIParam(
 
 PARAM_EMAIL_BCC = APIParam(
     'bcc',
-    'A CSV list of email addresses. Accepts course or server user references (depending on the endpoint).',
+    'A CSV list of email addresses. Accepts user references.',
     api_required = False,
     value_type = list,
     cli_action = 'extend',
@@ -374,7 +374,7 @@ PARAM_EMAIL_BODY = APIParam(
 
 PARAM_EMAIL_CC = APIParam(
     'cc',
-    'A CSV list of email addresses. Accepts course or server user references (depending on the endpoint).',
+    'A CSV list of email addresses. Accepts user references.',
     api_required = False,
     value_type = list,
     cli_action = 'extend',
@@ -405,9 +405,10 @@ PARAM_EMAIL_TO = APIParam(
     + ' User references may be specified as:'
     + ' 1) the email address of a user,'
     + ' 2) "*" to request all users,'
-    + ' 3) a role (e.g., "student" for courses, "creator" for the server)'
+    + ' 3) a role (e.g., "student" for a course context, "user" for a server context)'
     + ' to request all users with that role,'
-    + ' 4) "<course id>::<course role>" (server user references only),'
+    + ' 4) "<course id>::<course role>" (server context only)'
+    + ' to request all users with that role in that course (either part may be "*"),'
     + ' and 5) any of the previous options preceded by a minus sign'
     + ' (e.g., "-alice@test.edulinq.org", "-student")'
     + ' to exclude that user or role from the request.'),
