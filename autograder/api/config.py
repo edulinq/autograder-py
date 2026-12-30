@@ -401,11 +401,11 @@ PARAM_EMAIL_SUBJECT = APIParam(
 PARAM_EMAIL_TO = APIParam(
     'to',
     ('A CSV list of email addresses.'
-    + ' Accepts course or server user references (depending on the endpoint).'
+    + ' Accepts course or server user references (depending on the context).'
     + ' User references may be specified as:'
     + ' 1) the email address of a user,'
-    + ' 2) "*" to request all users,'
-    + ' 3) a role (e.g., "student" for a course context, "user" for a server context)'
+    + ' 2) "*" to request all users in a context,'
+    + ' 3) a role (e.g., "student" in a course context, "user" in a server context)'
     + ' to request all users with that role,'
     + ' 4) "<course id>::<course role>" (server context only)'
     + ' to request all users with that role in that course (either part may be "*"),'
