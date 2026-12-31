@@ -113,7 +113,7 @@ Where `--pattern my-test-pattern` lets you specify a regular expression to just 
 You can run without this option to execute all tests (but it will take longer).
 
 Use `--help` to see all the options.
-This is useful if your `autograder-server` directory is not adjacent to your `autograder-py` directory.
+The `--source-dir` option is useful for using your development `autograder-server` directory.
 
 If you can't build the server locally, then you can use Docker to run the server instead:
 ```sh
