@@ -356,44 +356,25 @@ PARAM_DRY_RUN = APIParam(
     cli_default_value = False,
 )
 
+PARAM_EMAIL_BCC = APIParam(
+    'bcc',
+    'A CSV list of email addresses. Accepts user references.',
+    api_required = False,
+    value_type = list,
+    cli_action = 'extend',
+    cli_type = _csv_to_list,
+    cli_show_default = False,
+)
+
 PARAM_EMAIL_BODY = APIParam(
     'body',
     'The email body.',
     api_required = False,
 )
 
-PARAM_EMAIL_COURSE_BCC = APIParam(
-    'bcc',
-    'A CSV list of email addresses. Accepts course user references.',
-    api_required = False,
-    value_type = list,
-    cli_action = 'extend',
-    cli_type = _csv_to_list,
-    cli_show_default = False,
-)
-
-PARAM_EMAIL_COURSE_CC = APIParam(
+PARAM_EMAIL_CC = APIParam(
     'cc',
-    'A CSV list of email addresses. Accepts course user references.',
-    api_required = False,
-    value_type = list,
-    cli_action = 'extend',
-    cli_type = _csv_to_list,
-    cli_show_default = False,
-)
-
-PARAM_EMAIL_COURSE_TO = APIParam(
-    'to',
-    ('A CSV list of email addresses.'
-    + ' Accepts course user references.'
-    + ' Course user references may be specified in four ways:'
-    + ' 1) Email address of the requested user,'
-    + ' 2) "*" to request all users in the course,'
-    + ' 3) "<course role>" (e.g., student, grader)'
-    + ' to request all course users with that role,'
-    + ' and 4) any of the previous options preceded by a minus sign'
-    + ' (e.g., "-alice@test.edulinq.org", "-student")'
-    + ' to exclude that user or role from the request.'),
+    'A CSV list of email addresses. Accepts user references.',
     api_required = False,
     value_type = list,
     cli_action = 'extend',
@@ -415,6 +396,27 @@ PARAM_EMAIL_SUBJECT = APIParam(
     'subject',
     'The email subject.',
     cli_required = True,
+)
+
+PARAM_EMAIL_TO = APIParam(
+    'to',
+    ('A CSV list of email addresses.'
+    + ' Accepts course or server user references (depending on the context).'
+    + ' User references may be specified as:'
+    + ' 1) the email address of a user,'
+    + ' 2) "*" to request all users in a context,'
+    + ' 3) a role (e.g., "student" in a course context, "user" in a server context)'
+    + ' to request all users with that role,'
+    + ' 4) "<course id>::<course role>" (server context only)'
+    + ' to request all users with that role in that course (either part may be "*"),'
+    + ' and 5) any of the previous options preceded by a minus sign'
+    + ' (e.g., "-alice@test.edulinq.org", "-student")'
+    + ' to exclude that user or role from the request.'),
+    api_required = False,
+    value_type = list,
+    cli_action = 'extend',
+    cli_type = _csv_to_list,
+    cli_show_default = False,
 )
 
 PARAM_FILESPEC_PART_PATH = APIParam(
