@@ -257,14 +257,14 @@ def run_python_grader(grader_path: str, grading_dir: str) -> typing.Union[autogr
 
         assignment_class = autograder.assignment.fetch_assignment_class(grader_path)
         if (assignment_class is None):
-            print("Failed to fetch assignment class from '{grader_path}'.")
+            print(f"Failed to fetch assignment class from '{grader_path}'.")
             return None
 
         assignment = assignment_class(input_dir = input_dir, output_dir = output_dir,
                 work_dir = work_dir)
         return assignment.grade()
-    except Exception:
-        print("Failed to run assignment ('{assignment_class.__name__}') on submission '{input_dir}': '{ex}'.")
+    except Exception as ex:
+        print(f"Failed to run assignment ('{assignment_class.__name__}') on submission '{input_dir}': '{ex}'.")
         traceback.print_exc()
         return None
     finally:

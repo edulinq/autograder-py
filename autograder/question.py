@@ -139,7 +139,7 @@ class Question:
         """
 
         if ((not isinstance(max_points, numbers.Real)) or (max_points < 0)):
-            raise ValueError("max_points must be a real number, got '{max_points}' (type: '{type(max_points)}).")
+            raise ValueError(f"max_points must be a real number, got '{max_points}' (type: '{type(max_points)}).")
 
         self.max_points: float = max_points
         """ The maximum number of points possible for this question (does not include extra credit). """
